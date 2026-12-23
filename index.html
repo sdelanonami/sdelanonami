@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сделано Нами — Активация мастер-класса</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      padding: 36px 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      border-radius: 50%;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 12px;
+      color: #111827;
+    }
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-sizing: border-box;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2563eb;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #93c5fd;
+    }
+    .result {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .error {
+      color: #dc2626;
+    }
+    .success-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 14px 24px;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="logo.png" alt="Сделано Нами" class="logo">
+    <h1>Сделано Нами</h1>
+    <p>Введите уникальный код активации, полученный в заказе, чтобы открыть материалы мастер-класса.</p>
+
+    <input type="text" id="codeInput" placeholder="Например: MK01-8F3A9C1B">
+    <button id="submitBtn" onclick="checkCode()">Получить доступ</button>
+
+    <div id="result" class="result"></div>
+
+    <div class="footer">
+      Доступ по вашему коду сохраняется в течение 30 дней с момента первой активации — вы можете вернуться и открыть материалы повторно. Если возникли трудности — напишите в чат заказа, где был оформлен заказ.
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google' + '.com/macros/s/AKfycbyc4N1BCcHcxjni8St5Vwbi6nfXmhQ4FAZng2S6YZgfCus9GUBgVUznrV59Pm42ifgI/exec';
+
+    async function checkCode() {
+      const input = document.getElementById('codeInput');
+      const btn = document.getElementById('submitBtn');
+      const resultDiv = document.getElementById('result');
+      const code = input.value.trim();
+
+      if (!code) {
+        resultDiv.innerHTML = '<span class="error">Пожалуйста, введите код активации</span>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Проверяем код...';
+      resultDiv.innerHTML = '';
+
+      try {
+        const response = await fetch(SCRIPT_URL + '?code=' + encodeURIComponent(code));
+        const data = await response.json();
+
+        if (data.success) {
+          resultDiv.innerHTML = '<a href="' + data.url + '" target="_blank" class="success-btn">Открыть мастер-класс</a>';
+        } else {
+          resultDiv.innerHTML = '<span class="error">' + (data.message || 'Неверный код активации') + '</span>';
+        }
+      } catch (err) {
+        resultDiv.innerHTML = '<span class="error">Ошибка соединения. Проверьте интернет</span>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Получить доступ';
+      }
+    }
+  </script>
+<footer style="position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 12px; color: #777; padding: 0 16px; line-height: 1.6; font-family: sans-serif;">
+  <div>ИП Медвинская Мария Михайловна | ИНН 745112138360 | ОГРНИП 325745600130830</div>
+  <div>Email: <a href="mailto:medvinmm@mail.ru" style="color: #555;">medvinmm@mail.ru</a> | ВК: <a href="https://vk.ru/sdelanonami74" target="_blank" rel="noopener noreferrer" style="color: #555;">vk.ru/sdelanonami74</a></div>
+  <div style="margin-top: 8px;">
+    <a href="https://cloud.mail.ru/public/brm7/PPwmk4zZK" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 6px 14px; background-color: #f3f4f6; color: #2b6cb0; border: 1px solid #d1d5db; border-radius: 8px; text-decoration: none; font-weight: 500;">
+      Договор публичной оферты
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
